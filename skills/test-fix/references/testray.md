@@ -18,7 +18,7 @@ export ACCESS_TOKEN=$(curl \
 	--request POST \
 	--silent \
 	--url "https://testray.liferay.com/o/oauth2/token" \
-	| jq --raw-output '.access_token')
+	| grep -o '"access_token":"[^"]*"' | sed 's/.*:"//;s/"//')
 ```
 
 ## Resolve a Test Name to a Case Result ID
